@@ -12,7 +12,9 @@ function checkGate(text: string): void {
   if (text.trim().length === 0) throw new Error("gate: empty entry");
   if (text.includes("\n") || text.includes("\r")) throw new Error("gate: must be one line");
   const chars = [...text].length;
-  if (chars < 1 || chars > 140) throw new Error(`gate: ${chars} chars, need 1-140`);
+  if (chars < 1 || chars > 180) throw new Error(`gate: ${chars} chars, need 1-180`);
+  const words = text.trim().split(/\s+/).length;
+  if (words > 25) throw new Error(`brief: ${words} words, max 25`);
   if (!text.startsWith("WARNING:")) throw new Error("brief: must read as a warning label");
 }
 
